@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lal Mahal – The Red Palace of Pune</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ===== CSS VARIABLES – edit colours here ===== */
+    :root {
+      --crimson:   #8B0000;
+      --gold:      #C9A84C;
+      --gold-lt:   #F0D080;
+      --gold-glow: #FFD700;
+      --amber:     #B8720A;
+      --parchment: #F5E6C8;
+      --dark-bg:   #0D0500;
+      --panel-bg:  rgba(30, 10, 0, 0.85);
+      --text-light:#F5E6C8;
+      --text-dim:  #D4B483;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--dark-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+    /* ===== BODY & BACKGROUND ===== */
+    body {
+      font-family: 'EB Garamond', serif;
+      background: var(--dark-bg);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated star/particle canvas */
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* Gradient overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 30%, rgba(139,0,0,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, rgba(201,168,76,0.12) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== LAYOUT WRAPPER ===== */
+    .site-wrapper { position: relative; z-index: 1; }
+
+    /* ===== ORNAMENTAL DIVIDER ===== */
+    .ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.6rem;
+      letter-spacing: 8px;
+      margin: 8px 0;
+      opacity: 0.7;
+    }
+
+    /* ===== HERO HEADER ===== */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 60px 20px 40px;
+      background:
+        linear-gradient(to bottom, rgba(13,5,0,0.0) 0%, rgba(13,5,0,0.7) 100%),
+        linear-gradient(135deg, #1a0500 0%, #2a0c00 40%, #1a0500 100%);
+      border-bottom: 2px solid var(--gold);
+      overflow: hidden;
+    }
+
+    /* Spinning ring in header background */
+    header::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 520px; height: 520px;
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: spinSlow 40s linear infinite;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 360px; height: 360px;
+      border: 1px dashed rgba(201,168,76,0.15);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: spinSlow 25s linear infinite reverse;
+    }
+
+    @keyframes spinSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+    /* Crown icon — removed */
+
+    /* ===== MAIN HEADING with glow ===== */
+    h1.royal-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      font-weight: 900;
+      color: var(--gold-lt);
+      text-shadow:
+        0 0 10px var(--gold-glow),
+        0 0 30px var(--gold),
+        0 0 60px rgba(201,168,76,0.5),
+        0 2px 4px rgba(0,0,0,0.9);
+      letter-spacing: 4px;
+      line-height: 1.2;
+      animation: glowPulse 3s ease-in-out infinite;
+      position: relative; z-index: 1;
+    }
+    @keyframes glowPulse {
+      0%,100%{text-shadow:0 0 10px var(--gold-glow),0 0 30px var(--gold),0 0 60px rgba(201,168,76,0.5),0 2px 4px rgba(0,0,0,0.9)}
+      50%{text-shadow:0 0 20px var(--gold-glow),0 0 50px var(--gold),0 0 100px rgba(255,215,0,0.6),0 2px 4px rgba(0,0,0,0.9)}
+    }
+
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      color: var(--gold);
+      letter-spacing: 6px;
+      margin-top: 10px;
+      opacity: 0.85;
+      position: relative; z-index: 1;
+    }
+
+    /* Location badge */
+    .location-badge {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 6px 22px;
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: var(--gold-lt);
+      background: rgba(201,168,76,0.08);
+      position: relative; z-index: 1;
+      animation: fadeSlideDown 1.2s ease forwards;
+    }
+    @keyframes fadeSlideDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ===== IMAGE SECTION ===== */
+    .image-section {
+      display: flex;
+      justify-content: center;
+      padding: 50px 20px 30px;
+      position: relative;
+    }
+
+    .image-frame {
+      position: relative;
+      display: inline-block;
+      animation: fadeIn 1.5s ease;
+    }
+    @keyframes fadeIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+
+    /* Decorative corner borders */
+    .image-frame::before, .image-frame::after {
+      content: '';
+      position: absolute;
+      width: 40px; height: 40px;
+      border-color: var(--gold);
+      border-style: solid;
+      z-index: 2;
+    }
+    .image-frame::before { top: -8px; left: -8px; border-width: 3px 0 0 3px; }
+    .image-frame::after  { bottom: -8px; right: -8px; border-width: 0 3px 3px 0; }
+
+    .palace-img {
+      width: min(700px, 92vw);
+      height: 420px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 3px solid var(--gold-glow);
+      box-shadow:
+        0 0 20px rgba(255,215,0,0.6),
+        0 0 50px rgba(201,168,76,0.5),
+        0 0 100px rgba(139,0,0,0.4),
+        0 0 160px rgba(201,168,76,0.2);
+      display: block;
+      animation: imgGlowPulse 3s ease-in-out infinite;
+      transition: transform 0.4s ease;
+    }
+    @keyframes imgGlowPulse {
+      0%,100% {
+        box-shadow:
+          0 0 20px rgba(255,215,0,0.6),
+          0 0 50px rgba(201,168,76,0.5),
+          0 0 100px rgba(139,0,0,0.4),
+          0 0 160px rgba(201,168,76,0.2);
+      }
+      50% {
+        box-shadow:
+          0 0 35px rgba(255,215,0,0.9),
+          0 0 80px rgba(201,168,76,0.7),
+          0 0 140px rgba(139,0,0,0.55),
+          0 0 220px rgba(255,215,0,0.25);
+      }
+    }
+    .palace-img:hover {
+      transform: scale(1.025);
+    }
+
+    .img-caption {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-top: 14px;
+      opacity: 0.75;
+    }
+
+    /* ===== SECTION HEADING (H2) ===== */
+    h2.section-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+      color: var(--gold-lt);
+      text-align: center;
+      letter-spacing: 4px;
+      margin-bottom: 40px;
+      text-shadow: 0 0 14px rgba(201,168,76,0.45);
+      position: relative;
+    }
+    h2.section-title::after {
+      content: '';
+      display: block;
+      width: 80px; height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 10px auto 0;
+    }
+
+    /* ===== INFO BOXES SECTION ===== */
+    .boxes-section {
+      padding: 20px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .boxes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+
+    /* ===== INDIVIDUAL BOX ===== */
+    .info-box {
+      width: 220px;
+      height: 220px;
+      background: var(--panel-bg);
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow:
+        0 0 18px rgba(201,168,76,0.15),
+        inset 0 0 30px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+
+    /* Inner glow on hover (closed state) */
+    .info-box:not(.active):hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 0 30px rgba(201,168,76,0.35),
+        0 0 60px rgba(139,0,0,0.2),
+        inset 0 0 30px rgba(0,0,0,0.3);
+      border-color: var(--gold-glow);
+    }
+
+    /* Top & side accent lines */
+    .info-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.6;
+    }
+    .info-box::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to top, transparent, var(--gold), transparent);
+      opacity: 0.4;
+    }
+
+    /* Closed box — icon + title */
+    .box-closed {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 16px;
+      transition: opacity 0.3s ease;
+    }
+    .info-box.active .box-closed { display: none; }
+
+    .box-icon { font-size: 2.8rem; margin-bottom: 14px; }
+
+    .box-title-small {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-lt);
+      text-align: center;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(201,168,76,0.4);
+      line-height: 1.4;
+    }
+
+    /* Shimmer animation on box */
+    .info-box .shimmer {
+      position: absolute;
+      top: -60%; left: -60%;
+      width: 40%; height: 200%;
+      background: linear-gradient(105deg, transparent 30%, rgba(255,215,0,0.08) 50%, transparent 70%);
+      animation: shimmerSlide 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerSlide { 0%,100%{left:-60%} 50%{left:120%} }
+
+    /* ===== OPEN BOX STATE ===== */
+    .info-box.active {
+      width: min(700px, 92vw);
+      height: auto;
+      min-height: 320px;
+      border-color: var(--gold-glow);
+      box-shadow:
+        0 0 50px rgba(201,168,76,0.4),
+        0 0 100px rgba(139,0,0,0.3),
+        inset 0 0 40px rgba(0,0,0,0.5);
+      cursor: default;
+      z-index: 10;
+    }
+
+    .box-open { display: none; padding: 28px 30px 24px; }
+    .info-box.active .box-open { display: block; animation: expandContent 0.4s ease forwards; }
+    @keyframes expandContent { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    .box-open-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-glow);
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      text-shadow: 0 0 14px rgba(255,215,0,0.5);
+      text-transform: uppercase;
+    }
+
+    .box-open p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .box-open ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+    .box-open ul li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 7px;
+      font-size: 0.97rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+    .box-open ul li::before {
+      content: '✦';
+      position: absolute; left: 0;
+      color: var(--gold);
+      font-size: 0.6rem;
+      top: 6px;
+    }
+
+    .close-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 20px;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .close-btn:hover { background: var(--gold); color: var(--dark-bg); }
+
+    /* ===== INTERESTING FACTS ===== */
+    .facts-section {
+      max-width: 860px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .facts-container {
+      background: rgba(20, 7, 0, 0.7);
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      padding: 36px 40px;
+      position: relative;
+      box-shadow: 0 0 30px rgba(201,168,76,0.12);
+    }
+    .facts-container::before {
+      content: '';
+      position: absolute; inset: 6px;
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fact-item.visible { opacity: 1; transform: none; }
+    .fact-item:last-child { border-bottom: none; }
+
+    .fact-num {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.5rem;
+      color: var(--gold);
+      min-width: 36px;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(201,168,76,0.4);
+    }
+
+    .fact-text {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-light);
+      padding-top: 2px;
+    }
+
+    /* visit-bar removed */
+
+    /* ===== FOOTER — GLOWING ROYAL ===== */
+    footer {
+      text-align: center;
+      padding: 50px 20px 50px;
+      position: relative;
+      background: linear-gradient(to top, rgba(139,0,0,0.18), rgba(13,5,0,0.0));
+      border-top: 2px solid transparent;
+      overflow: hidden;
+    }
+
+    /* animated gold top border */
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold-glow), var(--crimson), var(--gold-glow), transparent);
+      animation: borderSlide 3s linear infinite;
+      background-size: 200% 100%;
+    }
+    @keyframes borderSlide { 0%{background-position:0% 0%} 100%{background-position:200% 0%} }
+
+    /* spinning mandala behind footer */
+    footer::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 400px; height: 400px;
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 50%;
+      transform: translate(-50%,-50%);
+      animation: spinSlow 30s linear infinite;
+      pointer-events: none;
+    }
+
+    .footer-inner { position: relative; z-index: 1; }
+
+    .footer-emblem {
+      font-size: 2.2rem;
+      animation: emblemGlow 2.5s ease-in-out infinite;
+      display: block;
+      margin-bottom: 14px;
+    }
+    @keyframes emblemGlow {
+      0%,100% { text-shadow: 0 0 8px var(--gold), 0 0 20px rgba(201,168,76,0.4); filter: brightness(1); }
+      50%      { text-shadow: 0 0 18px var(--gold-glow), 0 0 45px rgba(255,215,0,0.6); filter: brightness(1.3); }
+    }
+
+    .footer-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      color: var(--gold-lt);
+      letter-spacing: 5px;
+      text-shadow:
+        0 0 12px var(--gold-glow),
+        0 0 30px rgba(201,168,76,0.5);
+      animation: glowPulse 3s ease-in-out infinite;
+      margin-bottom: 14px;
+    }
+
+    .footer-line {
+      width: 220px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 10px auto 18px;
+    }
+
+    footer .footer-quote {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text-dim);
+      max-width: 480px;
+      margin: 0 auto 20px;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    .footer-meta {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      color: var(--gold-glow);
+      opacity: 0.55;
+    }
+
+    /* ===== FLOATING PETALS ===== */
+    .petal {
+      position: fixed;
+      font-size: 1rem;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0%  { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.4; }
+      100%{ opacity: 0; transform: translateY(100vh) rotate(360deg); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .info-box { width: 160px; height: 160px; }
+      .box-icon { font-size: 2rem; }
+      .box-title-small { font-size: 0.72rem; }
+      .facts-container { padding: 24px 20px; }
+      .palace-img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Particle Canvas -->
+<canvas id="particles"></canvas>
+
+<div class="site-wrapper">
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1 class="royal-title">Lal Mahal</h1>
+    <p class="subtitle">&#x932;&#x93E;&#x932; &#x92E;&#x939;&#x932; &nbsp;&middot;&nbsp; The Red Palace</p>
+    <span class="location-badge">&#x2694; Pune, Maharashtra, India &middot; Est. 1630 AD &#x2694;</span>
+  </header>
+
+  <!-- ===== PALACE IMAGE ===== -->
+  <section class="image-section">
+    <div class="image-frame">
+      <img
+        class="palace-img"
+        src="https://images.indianexpress.com/2024/02/feb-22.jpg?resize=720,405"
+        alt="Lal Mahal – The Red Palace of Pune"
+      />
+      <p class="img-caption">&#x22C6; Lal Mahal &mdash; Childhood Home of Chhatrapati Shivaji Maharaj &#x22C6;</p>
+    </div>
+  </section>
+
+  <div class="ornament">&mdash; &#x2736; &#x2736; &#x2736; &mdash;</div>
+
+  <!-- ===== INFO BOXES ===== -->
+  <section class="boxes-section">
+    <h2 class="section-title">Discover the Palace</h2>
+    <p style="text-align:center;color:var(--text-dim);margin-bottom:36px;font-style:italic;font-size:1rem;">
+      Click any box to unveil its secrets &nbsp;&#x2B07;
+    </p>
+
+    <div class="boxes-grid" id="boxGrid">
+
+      <!-- BOX 1 -->
+      <div class="info-box" onclick="toggleBox(this)">
+        <div class="shimmer"></div>
+        <div class="box-closed">
+          <span class="box-icon">&#x1F3EF;</span>
+          <span class="box-title-small">What is<br/>Lal Mahal?</span>
+        </div>
+        <div class="box-open">
+          <div class="box-open-title">&#x1F3EF; What is Lal Mahal?</div>
+          <p>Lal Mahal &mdash; meaning <em>Red Palace</em> &mdash; is one of Pune's most celebrated historical monuments, built entirely of deep-red brick. Its crimson walls rise as a proud symbol of Maratha heritage and royal grandeur.</p>
+          <ul>
+            <li>Name means "Red Palace" in Marathi &amp; Urdu</li>
+            <li>Built from distinctive red brick &amp; sandstone</li>
+            <li>Houses large oil paintings of Shivaji's life events</li>
+            <li>Contains statues, carved sculptures &amp; a Maharashtra fort map</li>
+            <li>Today functions as a museum &amp; national memorial</li>
+          </ul>
+          <button class="close-btn" onclick="closeBox(event, this)">&#x2715; Close</button>
+        </div>
+      </div>
+
+      <!-- BOX 2 -->
+      <div class="info-box" onclick="toggleBox(this)">
+        <div class="shimmer"></div>
+        <div class="box-closed">
+          <span class="box-icon">&#x1F4CD;</span>
+          <span class="box-title-small">Where is<br/>it Located?</span>
+        </div>
+        <div class="box-open">
+          <div class="box-open-title">&#x1F4CD; Location</div>
+          <p>Lal Mahal stands in the heart of Pune, in the historic Kasbapeth area &mdash; just east of the grand Shaniwar Wada, the seat of the Peshwa empire, amid the city's oldest and most storied streets.</p>
+          <ul>
+            <li>Kasbapeth area, central Pune, Maharashtra</li>
+            <li>~2 km from Pune Railway Station</li>
+            <li>~3 km from Shivajinagar Bus Stand</li>
+            <li>~11 km from Pune International Airport</li>
+            <li>Adjoined by the peaceful Jijamata Garden</li>
+          </ul>
+          <button class="close-btn" onclick="closeBox(event, this)">&#x2715; Close</button>
+        </div>
+      </div>
+
+      <!-- BOX 3 -->
+      <div class="info-box" onclick="toggleBox(this)">
+        <div class="shimmer"></div>
+        <div class="box-closed">
+          <span class="box-icon">&#x23F3;</span>
+          <span class="box-title-small">When Was<br/>it Built?</span>
+        </div>
+        <div class="box-open">
+          <div class="box-open-title">&#x23F3; Historical Timeline</div>
+          <p>The original palace rose in 1630 AD, commissioned by Shahaji Bhosale to revive the city of Pune. After centuries of sieges it lay in ruins, until Pune Municipal Corporation reconstructed it during 1984&ndash;1988.</p>
+          <ul>
+            <li><strong>1630 AD</strong> &mdash; Built by Shahaji Bhosale &amp; Dadoji Kondadeo</li>
+            <li><strong>1640</strong> &mdash; Shivaji's marriage to Saibai held here</li>
+            <li><strong>1645</strong> &mdash; Shivaji departs to conquer Torna Fort</li>
+            <li><strong>1663</strong> &mdash; Famous guerrilla battle with Shaista Khan</li>
+            <li><strong>Late 17th C.</strong> &mdash; Palace razed during city attacks</li>
+            <li><strong>1984&ndash;1988</strong> &mdash; Reconstructed by Pune Municipal Corporation</li>
+          </ul>
+          <button class="close-btn" onclick="closeBox(event, this)">&#x2715; Close</button>
+        </div>
+      </div>
+
+      <!-- BOX 4 -->
+      <div class="info-box" onclick="toggleBox(this)">
+        <div class="shimmer"></div>
+        <div class="box-closed">
+          <span class="box-icon">&#x2694;&#xFE0F;</span>
+          <span class="box-title-small">Historical<br/>Importance</span>
+        </div>
+        <div class="box-open">
+          <div class="box-open-title">&#x2694;&#xFE0F; Historical Significance</div>
+          <p>Lal Mahal is far more than a palace &mdash; it is the cradle of the Maratha Empire. Within these walls, young Shivaji was shaped into the warrior-king who defied the Mughals and forged a new nation from the Deccan.</p>
+          <ul>
+            <li>Childhood home of Chhatrapati Shivaji Maharaj</li>
+            <li>Shivaji learned warfare &amp; statecraft here under Jijabai's guidance</li>
+            <li>Site of the legendary duel with Mughal general Shaista Khan (1663)</li>
+            <li>Symbol of Maratha resistance against Mughal domination</li>
+            <li>Witness to the very birth of the Maratha Empire</li>
+          </ul>
+          <button class="close-btn" onclick="closeBox(event, this)">&#x2715; Close</button>
+        </div>
+      </div>
+
+      <!-- BOX 5 -->
+      <div class="info-box" onclick="toggleBox(this)">
+        <div class="shimmer"></div>
+        <div class="box-closed">
+          <span class="box-icon">&#x1F3A8;</span>
+          <span class="box-title-small">Architecture<br/>&amp; Art</span>
+        </div>
+        <div class="box-open">
+          <div class="box-open-title">&#x1F3A8; Architecture &amp; Art</div>
+          <p>The palace fuses medieval Deccan design with Maratha craftsmanship. Its red-brick facade, carved chhatris (umbrella domes) and richly adorned interiors speak of an age of royal splendour and artistic mastery.</p>
+          <ul>
+            <li>Constructed entirely in vivid red brick</li>
+            <li>Main entrance reflects mediaeval Deccan architecture</li>
+            <li>Four ornamental umbrella-chhatris on the terrace</li>
+            <li>Golden-plough sculpture of Shivaji &amp; Jijabai</li>
+            <li>Wall murals depicting Shivaji's entire life journey</li>
+            <li>Fibre model of Raigad Fort with Maratha horsemen</li>
+          </ul>
+          <button class="close-btn" onclick="closeBox(event, this)">&#x2715; Close</button>
+        </div>
+      </div>
+
+      <!-- BOX 6 -->
+      <div class="info-box" onclick="toggleBox(this)">
+        <div class="shimmer"></div>
+        <div class="box-closed">
+          <span class="box-icon">&#x1F33A;</span>
+          <span class="box-title-small">Visit<br/>Today</span>
+        </div>
+        <div class="box-open">
+          <div class="box-open-title">&#x1F33A; Visiting Lal Mahal</div>
+          <p>The palace warmly welcomes history lovers, students, and travellers from across India and beyond. The peaceful Jijamata Garden adjoins the monument, perfect for quiet reflection after exploring the galleries.</p>
+          <ul>
+            <li>Timings: 9 AM &ndash; 1 PM &amp; 4 PM &ndash; 8 PM</li>
+            <li>Entry Fee: &#x20B9;5 per person</li>
+            <li>Best season: October &ndash; February (pleasant weather)</li>
+            <li>Jijamata Garden inside &mdash; ideal for families</li>
+            <li>Museum with ancient weapons &amp; historic artefacts</li>
+            <li>Heritage walks organised by Pune Municipal Corporation</li>
+          </ul>
+          <button class="close-btn" onclick="closeBox(event, this)">&#x2715; Close</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== INTERESTING FACTS ===== -->
+  <section class="facts-section">
+    <h2 class="section-title">Royal Chronicles</h2>
+    <div class="facts-container" id="factsContainer">
+
+      <div class="fact-item">
+        <span class="fact-num">I</span>
+        <span class="fact-text">Originally built of <strong>wood</strong> in 1630; today's red-brick structure was reconstructed by Pune Municipal Corporation (1984–88).</span>
+      </div>
+
+      <div class="fact-item">
+        <span class="fact-num">II</span>
+        <span class="fact-text">On <strong>5 April 1663</strong>, Shivaji infiltrated Mughal-held Pune with 400 men and cut off general Shaista Khan's fingers — one of history's boldest guerrilla raids.</span>
+      </div>
+
+      <div class="fact-item">
+        <span class="fact-num">III</span>
+        <span class="fact-text">Humiliated Aurangzeb <strong>exiled Shaista Khan to Bengal</strong>, crippling Mughal strategy in the Deccan.</span>
+      </div>
+
+      <div class="fact-item">
+        <span class="fact-num">IV</span>
+        <span class="fact-text">Shivaji's marriage to <strong>Saibai Nimbalkar</strong> was celebrated here on 16 May 1640 — the palace witnessed both royal love and legendary war.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-title">Lal Mahal</div>
+      <div class="footer-line"></div>
+      <p class="footer-quote">
+        &ldquo;"शिवरायांच्या प्रेरणेचा पवित्र ठेवा"&rdquo;
+      </p>
+      <div class="ornament" style="margin-bottom:14px;">&mdash; &#x2736; &#x2736; &#x2736; &mdash;</div>
+      <p class="footer-meta">&#x2694; &nbsp; • Pride &nbsp;&middot;&nbsp;• Power  &nbsp;&middot;&nbsp; • History &#x2694;</p>
+    </div>
+  </footer>
+
+</div><!-- /.site-wrapper -->
+<script>
+  /* ======================================================
+     PARTICLE CANVAS — golden star-dust effect
+  ====================================================== */
+  (function(){
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [];
+
+    function resize(){
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Star {
+      constructor(){ this.reset(); }
+      reset(){
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.r = Math.random() * 1.2 + 0.3;
+        this.alpha = Math.random() * 0.5 + 0.1;
+        this.speed = Math.random() * 0.3 + 0.05;
+        this.drift = (Math.random() - 0.5) * 0.3;
+        this.color = Math.random() > 0.5 ? '#C9A84C' : '#8B0000';
+      }
+      update(){
+        this.y -= this.speed;
+        this.x += this.drift;
+        this.alpha += (Math.random() - 0.5) * 0.02;
+        this.alpha = Math.max(0.05, Math.min(0.7, this.alpha));
+        if(this.y < -5){ this.reset(); this.y = H + 5; }
+      }
+      draw(){
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.alpha;
+        ctx.fill();
+      }
+    }
+
+    for(let i=0;i<160;i++) stars.push(new Star());
+
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      stars.forEach(s=>{ s.update(); s.draw(); });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+
+  /* ======================================================
+     FLOATING PETALS
+  ====================================================== */
+  const petalSymbols = ['\u2736','\u2732','\u2741','\u2698','\u26DC'];
+  for(let i=0;i<12;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalSymbols[i % petalSymbols.length];
+    p.style.cssText = `
+      left: ${Math.random()*100}vw;
+      animation-duration: ${8+Math.random()*12}s;
+      animation-delay: ${Math.random()*14}s;
+      font-size: ${0.6+Math.random()*0.8}rem;
+      color: rgba(201,168,76,${0.2+Math.random()*0.3});
+    `;
+    document.body.appendChild(p);
+  }
+
+  /* ======================================================
+     INFO BOX — TOGGLE OPEN / CLOSE
+  ====================================================== */
+  function toggleBox(box){
+    if(box.classList.contains('active')) return;
+    document.querySelectorAll('.info-box.active').forEach(b => b.classList.remove('active'));
+    box.classList.add('active');
+    setTimeout(()=>{
+      box.scrollIntoView({ behavior:'smooth', block:'center' });
+    }, 60);
+  }
+
+  function closeBox(e, btn){
+    e.stopPropagation();
+    const box = btn.closest('.info-box');
+    box.classList.remove('active');
+  }
+
+  /* ======================================================
+     INTERSECTION OBSERVER — animate fact items on scroll
+  ====================================================== */
+  const facts = document.querySelectorAll('.fact-item');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach((entry, i) => {
+      if(entry.isIntersecting){
+        setTimeout(()=> entry.target.classList.add('visible'), i * 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  facts.forEach(f => observer.observe(f));
+</script>
+</body>
+</html>
